@@ -1,0 +1,95 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Teacher Dashboard - LearnHub{% endblock %}
+
+{% block body %}
+<div style="background: white; border-radius: var(--radius-lg); padding: 3rem; margin-bottom: 3rem; box-shadow: var(--shadow-md); position: relative; overflow: hidden;">
+    <div style="position: absolute; top: 0; right: 0; width: 300px; height: 300px; background: radial-gradient(circle, rgba(99,102,241,0.1) 0%, rgba(255,255,255,0) 70%); transform: translate(30%, -30%);"></div>
+    <div style="position: relative; z-index: 1;">
+        <span class="badge badge-primary" style="margin-bottom: 1rem;"><i class="fas fa-chalkboard-teacher"></i> Instructor Portal</span>
+        <h1 style="margin-bottom: 0.5rem; background: linear-gradient(135deg, var(--dark), var(--primary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Hello, {{ app.user.firstName }}!</h1>
+        <p style="color: var(--text-light); font-size: 1.1rem; max-width: 600px;">Manage your courses, track student progress, and create engaging content.</p>
+    </div>
+</div>
+
+<!-- Stats Overview -->
+<div class="grid grid-3" style="margin-bottom: 4rem;">
+    <div class="stat-card">
+        <div style="color: var(--primary); font-size: 1.5rem; margin-bottom: 1rem;"><i class="fas fa-book-open"></i></div>
+        <div class="stat-number">{{ totalCourses }}</div>
+        <div class="stat-label">Active Courses</div>
+    </div>
+    <div class="stat-card">
+        <div style="color: var(--secondary); font-size: 1.5rem; margin-bottom: 1rem;"><i class="fas fa-users"></i></div>
+        <div class="stat-number">{{ totalEnrollments }}</div>
+        <div class="stat-label">Total Students</div>
+    </div>
+    <div class="stat-card">
+        <div style="color: var(--warning); font-size: 1.5rem; margin-bottom: 1rem;"><i class="fas fa-star"></i></div>
+        <div class="stat-number">4.8</div>
+        <div class="stat-label">Average Rating</div>
+    </div>
+</div>
+
+<!-- Courses Section -->
+<div style="display: flex; justify-content: space-between; align-items: end; margin-bottom: 2rem;">
+    <div>
+        <h2 style="margin-bottom: 0.5rem;">My Courses</h2>
+        <p style="color: var(--text-light);">Manage your educational content</p>
+    </div>
+    <a href="{{ path('teacher_course_new') }}" class="btn btn-primary">
+        <i class="fas fa-plus"></i> Create New Course
+    </a>
+</div>
+
+<div class="grid grid-3">
+    {% for course in courses %}
+    <article class="card course-card">
+        {% if course.thumbnail %}
+            <img src="/uploads/courses/{{ course.thumbnail }}" alt="{{ course.title }}">
+        {% else %}
+            <div style="width: 100%; height: 200px; background: linear-gradient(135deg, var(--primary-light), var(--primary)); margin: -1.5rem -1.5rem 1rem; border-radius: 8px 8px 0 0; display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;">
+                <i class="fas fa-image"></i>
+            </div>
+        {% endif %}
+        
+        <div class="course-card-content">
+            <div style="margin-bottom: 0.5rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                {% if course.isPublished %}
+                    <span class="badge badge-success"><i class="fas fa-check"></i> Published</span>
+                {% else %}
+                    <span class="badge badge-warning"><i class="fas fa-pen"></i> Draft</span>
+                {% endif %}
+                
+                {% if not course.isApproved %}
+                    <span class="badge badge-danger">Pending Review</span>
+                {% endif %}
+            </div>
+            
+            <h3 class="course-title">{{ course.title }}</h3>
+            
+            <div class="course-meta" style="margin-top: auto;">
+                <span><i class="fas fa-layer-group"></i> {{ course.sections|length }} sections</span>
+                <span><i class="fas fa-user-graduate"></i> {{ course.enrollments|length }} students</span>
+            </div>
+            
+            <div style="display: flex; gap: 0.75rem; margin-top: 1.5rem;">
+                <a href="{{ path('teacher_course_edit', {id: course.id}) }}" class="btn btn-outline" style="flex: 1; justify-content: center;">
+                    <i class="fas fa-edit"></i> Edit
+                </a>
+                <a href="{{ path('teacher_course_students', {id: course.id}) }}" class="btn btn-secondary" style="flex: 1; justify-content: center;">
+                    <i class="fas fa-users"></i> Students
+                </a>
+            </div>
+        </div>
+    </article>
+    {% else %}
+    <div style="grid-column: 1 / -1; text-align: center; padding: 5rem 2rem; background: white; border-radius: var(--radius-lg); border: 2px dashed #e5e7eb;">
+        <div style="font-size: 3rem; color: #d1d5db; margin-bottom: 1.5rem;"><i class="fas fa-rocket"></i></div>
+        <h3 style="color: var(--text); margin-bottom: 1rem;">Start your teaching journey</h3>
+        <p style="color: var(--text-light); margin-bottom: 2rem;">Create your first course to begin sharing your knowledge.</p>
+        <a href="{{ path('teacher_course_new') }}" class="btn btn-primary">Create Course</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

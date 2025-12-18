@@ -1,0 +1,53 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<h1 style="margin-bottom: 2rem;">Course Students: {{ course.title }}</h1>
+
+<div class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>Student</th>
+                <th>Email</th>
+                <th>Progress</th>
+                <th>Enrolled On</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for enrollment in enrollments %}
+                <tr>
+                    <td>{{ enrollment.student.fullName }}</td>
+                    <td>{{ enrollment.student.email }}</td>
+                    <td>
+                        <div style="width: 150px;">
+                            <div class="progress">
+                                <div class="progress-bar" style="width: {{ enrollment.progress }}%"></div>
+                            </div>
+                            <div style="text-align: center; margin-top: 0.25rem; font-size: 0.875rem;">{{ enrollment.progress|round }}%</div>
+                        </div>
+                    </td>
+                    <td>{{ enrollment.enrolledAt|date('M d, Y') }}</td>
+                    <td>
+                        {% if enrollment.isCompleted %}
+                            <span class="badge badge-success">Completed</span>
+                        {% elseif enrollment.progress > 0 %}
+                            <span class="badge badge-warning">In Progress</span>
+                        {% else %}
+                            <span class="badge badge-primary">Just Started</span>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="5" style="text-align: center; color: var(--gray); padding: 2rem;">
+                        No students enrolled yet
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<a href="{{ path('teacher_course_edit', {id: course.id}) }}" class="btn btn-outline" style="margin-top: 1rem;">← Back to Course</a>
+{% endblock %}

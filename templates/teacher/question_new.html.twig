@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Add Question - LearnHub{% endblock %}
+
+{% block body %}
+<div class="card card-pro" style="max-width: 800px; margin: 2rem auto;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h1 style="font-size: 2rem; margin: 0;">❓ Add Question</h1>
+        <a href="{{ path('teacher_quiz_edit', {id: quiz.id}) }}" class="btn btn-outline">Back to Quiz</a>
+    </div>
+
+    <form method="post">
+        <div class="form-group">
+            <label class="form-label">Question Text</label>
+            <input type="text" name="questionText" class="form-control" placeholder="Enter your question here..." required>
+        </div>
+
+        <h3 style="margin: 2rem 0 1rem;">Answers</h3>
+        <p style="color: var(--text-light); margin-bottom: 1.5rem;">Enter at least 2 answers and mark the correct one(s).</p>
+
+        {% for i in 0..3 %}
+        <div class="card" style="padding: 1rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 1rem;">
+            <div style="display: flex; align-items: center; gap: 0.5rem; white-space: nowrap;">
+                <input type="radio" name="correct[]" value="{{ i }}" {{ i == 0 ? 'checked' : '' }} style="width: 1.25rem; height: 1.25rem;">
+                <span style="font-weight: 500;">Correct</span>
+            </div>
+            <div style="flex: 1;">
+                <input type="text" name="answers[{{ i }}]" class="form-control" placeholder="Answer option {{ i + 1 }}" {{ i < 2 ? 'required' : '' }}>
+            </div>
+        </div>
+        {% endfor %}
+
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle"></i> Currently this form supports single-choice questions (radio buttons).
+        </div>
+
+        <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+            <button type="submit" class="btn btn-primary">Save Question</button>
+            <a href="{{ path('teacher_quiz_edit', {id: quiz.id}) }}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

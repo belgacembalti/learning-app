@@ -1,0 +1,67 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<h1 style="margin-bottom: 2rem;">Edit Course: {{ course.title }}</h1>
+
+<div class="grid grid-2" style="gap: 2rem; margin-bottom: 2rem;">
+    <div class="card">
+        <h3 style="margin-bottom: 1rem;">Course Actions</h3>
+        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+            <a href="{{ path('teacher_course_publish', {id: course.id}) }}" class="btn btn-{{ course.isPublished ? 'warning' : 'success' }}">
+                {{ course.isPublished ? 'Unpublish' : 'Publish' }} Course
+            </a>
+            <a href="{{ path('teacher_section_new', {id: course.id}) }}" class="btn btn-primary">+ Add Section</a>
+            <a href="{{ path('teacher_quiz_new', {id: course.id}) }}" class="btn btn-secondary">+ Add Quiz</a>
+        </div>
+    </div>
+    
+    <div class="card">
+        <h3 style="margin-bottom: 1rem;">Course Status</h3>
+        <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
+            {% if course.isPublished %}
+                <span class="badge badge-success">Published</span>
+            {% else %}
+                <span class="badge badge-warning">Draft</span>
+            {% endif %}
+            {% if course.isApproved %}
+                <span class="badge badge-success">Approved</span>
+            {% else %}
+                <span class="badge badge-danger">Pending Approval</span>
+            {% endif %}
+        </div>
+        <div style="color: var(--gray);">
+            <div>📖 {{ course.sections|length }} sections</div>
+            <div>👥 {{ course.enrollments|length }} students</div>
+        </div>
+    </div>
+</div>
+
+<div class="card" style="margin-bottom: 2rem;">
+    <h3 style="margin-bottom: 1.5rem;">Course Content</h3>
+    {% for section in course.sections %}
+        <div style="background: var(--light); padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+            <div style="font-weight: 700; font-size: 1.125rem; margin-bottom: 1rem;">📂 {{ section.title }}</div>
+            <div style="padding-left: 1rem;">
+                {% for lesson in section.lessons %}
+                    <div style="padding: 0.5rem; background: white; border-radius: 6px; margin-bottom: 0.5rem; display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            {% if lesson.type == 'video' %}🎥
+                            {% elseif lesson.type == 'pdf' %}📄
+                            {% else %}📝{% endif %}
+                            {{ lesson.title }}
+                            <span class="badge badge-primary" style="margin-left: 0.5rem;">{{ lesson.type }}</span>
+                        </div>
+                    </div>
+                {% endfor %}
+                <a href="{{ path('teacher_lesson_new', {id: section.id}) }}" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.875rem; margin-top: 0.5rem;">+ Add Lesson</a>
+            </div>
+        </div>
+    {% else %}
+        <div style="text-align: center; color: var(--gray); padding: 2rem;">
+           No sections yet. Add your first section to start building your course!
+        </div>
+    {% endfor %}
+</div>
+
+<a href="{{ path('teacher_dashboard') }}" class="btn btn-outline">← Back to Dashboard</a>
+{% endblock %}

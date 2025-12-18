@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Quiz - LearnHub{% endblock %}
+
+{% block body %}
+<div class="card card-pro" style="max-width: 1000px; margin: 2rem auto;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <div>
+            <span class="badge badge-primary">Quiz Editor</span>
+            <h1 style="font-size: 2rem; margin-top: 0.5rem;">{{ quiz.title }}</h1>
+        </div>
+        <a href="{{ path('teacher_course_edit', {id: quiz.course.id}) }}" class="btn btn-outline">Back to Course</a>
+    </div>
+
+    <div class="grid grid-2" style="gap: 2rem;">
+        <!-- Left Column: Questions List -->
+        <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h3>Questions ({{ quiz.questions|length }})</h3>
+                <a href="{{ path('teacher_question_new', {id: quiz.id}) }}" class="btn btn-sm btn-primary">+ Add Question</a>
+            </div>
+
+            {% for question in quiz.questions %}
+                <div class="card" style="padding: 1rem; margin-bottom: 1rem;">
+                    <div style="font-weight: 600; margin-bottom: 0.5rem;">
+                        Q{{ loop.index }}: {{ question.questionText }}
+                    </div>
+                    <ul style="padding-left: 1.5rem; color: var(--text-light); margin-bottom: 0;">
+                        {% for answer in question.answers %}
+                            <li style="{{ answer.isCorrect ? 'color: var(--success); font-weight: 600;' : '' }}">
+                                {{ answer.answerText }}
+                                {% if answer.isCorrect %}<i class="fas fa-check"></i>{% endif %}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% else %}
+                <div class="alert alert-warning">
+                    No questions added yet. Add questions to make this quiz active.
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- Right Column: Settings -->
+        <div class="card" style="height: fit-content;">
+            <h3 style="margin-bottom: 1.5rem;">Settings</h3>
+            <!-- Note: For MVP we might not implement full edit form here, just display current settings or allow basic edits -->
+            <!-- Ideally this would be a form, but for now we'll display info -->
+            <div style="margin-bottom: 1rem;">
+                <strong>Passing Score:</strong> {{ quiz.passingScore }}%
+            </div>
+            <div style="margin-bottom: 1rem;">
+                <strong>Retries Allowed:</strong> {{ quiz.allowRetry ? 'Yes' : 'No' }}
+            </div>
+            <div style="margin-bottom: 2rem;">
+                <strong>Description:</strong><br>
+                {{ quiz.description }}
+            </div>
+            
+             <a href="{{ path('teacher_question_new', {id: quiz.id}) }}" class="btn btn-primary" style="width: 100%;">Add New Question</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

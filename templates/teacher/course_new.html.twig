@@ -1,0 +1,58 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<h1 style="margin-bottom: 2rem;">Create New Course</h1>
+
+<div style="max-width: 800px;">
+    <div class="card">
+        <form method="post" enctype="multipart/form-data">
+            <div class="form-group">
+                <label class="form-label" for="title">Course Title</label>
+                <input type="text" name="title" id="title" class="form-control" required>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="description">Description</label>
+                <textarea name="description" id="description" class="form-control" required></textarea>
+            </div>
+            
+            <div class="grid grid-2">
+                <div class="form-group">
+                    <label class="form-label" for="category">Category</label>
+                    <select name="category" id="category" class="form-control" required>
+                        <option value="">Select Category</option>
+                        {% for cat in categories %}
+                            <option value="{{ cat.id }}">{{ cat.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="level">Level</label>
+                    <select name="level" id="level" class="form-control" required>
+                        <option value="">Select Level</option>
+                        {% for lvl in levels %}
+                            <option value="{{ lvl.id }}">{{ lvl.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="thumbnail">Course Thumbnail (optional)</label>
+                <input type="file" name="thumbnail" id="thumbnail" class="form-control" accept="image/*">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="price">Price (optional, leave empty for free)</label>
+                <input type="number" step="0.01" name="price" id="price" class="form-control" placeholder="0.00">
+            </div>
+            
+            <div style="display: flex; gap: 1rem;">
+                <button type="submit" class="btn btn-primary" style="flex: 1;">Create Course</button>
+                <a href="{{ path('teacher_dashboard') }}" class="btn btn-outline" style="flex: 1;">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

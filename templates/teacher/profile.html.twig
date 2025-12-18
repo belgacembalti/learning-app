@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}My Profile - Teacher{% endblock %}
+
+{% block body %}
+<div class="card card-pro" style="max-width: 600px; margin: 2rem auto; overflow: hidden; position: relative;">
+    <div style="height: 150px; background: linear-gradient(135deg, var(--primary), var(--secondary)); margin: -2rem -2rem 0;"></div>
+    
+    <div style="text-align: center; margin-top: -75px; position: relative; z-index: 1;">
+        {% if user.avatar %}
+            <img src="/uploads/avatars/{{ user.avatar }}" alt="{{ user.fullName }}" class="avatar-circle" style="width: 150px; height: 150px; border: 5px solid white; box-shadow: var(--shadow-lg);">
+        {% else %}
+            <div style="width: 150px; height: 150px; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; color: var(--primary); font-size: 4rem; margin: 0 auto; border: 5px solid white; box-shadow: var(--shadow-lg); font-weight: 700;">
+                {{ user.firstName|slice(0,1) }}{{ user.lastName|slice(0,1) }}
+            </div>
+        {% endif %}
+        
+        <h1 style="margin-top: 1rem; margin-bottom: 0.5rem; font-size: 2rem;">{{ user.fullName }}</h1>
+        <div class="badge badge-primary" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Teacher</div>
+    </div>
+    
+    <div style="margin-top: 2rem; padding: 0 1rem;">
+        <div style="display: flex; justify-content: space-between; padding: 1.25rem 0; border-bottom: 1px solid #f3f4f6;">
+            <span style="color: var(--text-light);"><i class="fas fa-envelope"></i> Email</span>
+            <span style="font-weight: 600; color: var(--dark);">{{ user.email }}</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 1.25rem 0; border-bottom: 1px solid #f3f4f6;">
+            <span style="color: var(--text-light);"><i class="fas fa-calendar-alt"></i> Joined</span>
+            <span style="font-weight: 600; color: var(--dark);">Today</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 1.25rem 0; border-bottom: 1px solid #f3f4f6;">
+            <span style="color: var(--text-light);"><i class="fas fa-shield-alt"></i> Status</span>
+            {% if user.isApproved %}
+                <span class="badge badge-success"><i class="fas fa-check-circle"></i> Approved</span>
+            {% else %}
+                <span class="badge badge-warning"><i class="fas fa-clock"></i> Pending Approval</span>
+            {% endif %}
+        </div>
+    </div>
+    
+    <div style="display: flex; gap: 1rem; margin-top: 2.5rem;">
+        <a href="{{ path('teacher_profile_edit') }}" class="btn btn-primary" style="flex: 1; justify-content: center;">
+            <i class="fas fa-edit"></i> Edit Profile
+        </a>
+        <a href="{{ path('teacher_dashboard') }}" class="btn btn-outline" style="flex: 1; justify-content: center;">
+            <i class="fas fa-arrow-left"></i> Dashboard
+        </a>
+    </div>
+</div>
+{% endblock %}

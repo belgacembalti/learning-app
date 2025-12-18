@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Profile - Teacher{% endblock %}
+
+{% block body %}
+<h1 style="margin-bottom: 2rem;">Edit Profile</h1>
+
+<div class="card" style="max-width: 600px; margin: 0 auto;">
+    <form method="post" enctype="multipart/form-data">
+        <div class="grid grid-2">
+            <div class="form-group">
+                <label class="form-label" for="firstName">First Name</label>
+                <input type="text" name="firstName" id="firstName" class="form-control" value="{{ user.firstName }}" required>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="lastName">Last Name</label>
+                <input type="text" name="lastName" id="lastName" class="form-control" value="{{ user.lastName }}" required>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label" for="email">Email Address</label>
+            <input type="email" name="email" id="email" class="form-control" value="{{ user.email }}" required>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label" for="avatar">Profile Picture (optional)</label>
+            <input type="file" name="avatar" id="avatar" class="form-control" accept="image/*">
+            <small style="color: var(--gray);">Leave empty to keep current picture</small>
+        </div>
+        
+        <div style="margin: 2rem 0; padding-top: 1rem; border-top: 1px solid #eee;">
+            <h3 style="margin-bottom: 1rem;">Change Password</h3>
+            <div class="form-group">
+                <label class="form-label" for="newPassword">New Password</label>
+                <input type="password" name="newPassword" id="newPassword" class="form-control" placeholder="Leave empty to keep current password">
+            </div>
+        </div>
+        
+        <div style="display: flex; gap: 1rem;">
+            <button type="submit" class="btn btn-success" style="flex: 1;">Save Changes</button>
+            <a href="{{ path('teacher_profile') }}" class="btn btn-outline" style="flex: 1; text-align: center;">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
