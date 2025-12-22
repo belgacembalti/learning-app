@@ -1,0 +1,178 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ lesson.title }} - {{ course.title }} - LearnHub{% endblock %}
+
+{% block body %}
+<div style="display: grid; grid-template-columns: 1fr 350px; gap: 2rem; align-items: start;">
+    <!-- Main Content -->
+    <div>
+        <div class="card card-pro" style="padding: 0; overflow: hidden; margin-bottom: 2rem;">
+            {# Media Section #}
+            <div style="background: #000; aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; color: white;">
+                {% if lesson.type == 'video' %}
+                    {% if 'youtube.com' in lesson.videoUrl or 'youtu.be' in lesson.videoUrl %}
+                        {% set videoId = lesson.videoUrl|split('v=')|last|split('&')|first %}
+                        <iframe width="100%" height="100%" src="https://www.youtube.com/embed/{{ videoId }}" frameborder="0" allowfullscreen></iframe>
+                    {% elseif 'vimeo.com' in lesson.videoUrl %}
+                        {% set videoId = lesson.videoUrl|split('/')|last %}
+                        <iframe src="https://player.vimeo.com/video/{{ videoId }}" width="100%" height="100%" frameborder="0" allowfullscreen></iframe>
+                    {% else %}
+                        <div style="text-align: center; padding: 2rem;">
+                            <i class="fas fa-video-slash fa-3x" style="margin-bottom: 1rem; opacity: 0.5;"></i>
+                            <p>Video format not supported. <a href="{{ lesson.videoUrl }}" target="_blank" style="color: var(--primary-light);">Open Link Directly</a></p>
+                        </div>
+                    {% endif %}
+                {% elseif lesson.type == 'pdf' %}
+                    <div style="text-align: center; padding: 4rem; background: var(--dark);">
+                        <i class="fas fa-file-pdf fa-4x" style="color: #ef4444; margin-bottom: 1.5rem;"></i>
+                        <h3 style="color: white; margin-bottom: 1.5rem;">Document Lesson</h3>
+                        <a href="/uploads/lessons/{{ lesson.filePath }}" target="_blank" class="btn btn-primary">
+                            <i class="fas fa-download"></i> View / Download PDF
+                        </a>
+                    </div>
+                {% elseif lesson.type == 'text' %}
+                    <div style="background: white; color: var(--dark); padding: 4rem; width: 100%; height: 100%; overflow-y: auto; text-align: left;">
+                         <div style="max-width: 800px; margin: 0 auto; line-height: 1.8; font-size: 1.1rem;">
+                            {{ lesson.content|raw|nl2br }}
+                         </div>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div style="padding: 2.5rem;">
+                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1.5rem;">
+                    <div>
+                        <span class="badge badge-primary" style="margin-bottom: 0.5rem;">{{ lesson.type|upper }} Lesson</span>
+                        <h1 style="font-size: 2rem; margin: 0;">{{ lesson.title }}</h1>
+                    </div>
+                    
+                    <button id="markCompleteBtn" 
+                            class="btn {{ progressRecord.isCompleted ? 'btn-success' : 'btn-primary' }}" 
+                            onclick="markAsComplete({{ lesson.id }})"
+                            {{ progressRecord.isCompleted ? 'disabled' : '' }}>
+                        {% if progressRecord.isCompleted %}
+                            <i class="fas fa-check-circle"></i> Completed
+                        {% else %}
+                            <i class="fas fa-check"></i> Mark as Complete
+                        {% endif %}
+                    </button>
+                </div>
+
+                <div style="border-top: 1px solid #f3f4f6; padding-top: 2rem; color: var(--text-light); line-height: 1.7;">
+                    {{ lesson.content|raw|nl2br }}
+                </div>
+            </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <a href="{{ path('student_course_show', {id: course.id}) }}" class="link-pro">
+                <i class="fas fa-arrow-left"></i> Back to Course Overview
+            </a>
+        </div>
+    </div>
+
+    <!-- Sidebar: Course Content -->
+    <div style="position: sticky; top: 2rem;">
+        <div class="card card-pro" style="padding: 1.5rem;">
+            <h3 style="font-size: 1.25rem; margin-bottom: 1rem;">Course Progress</h3>
+            <div style="background: #f3f4f6; height: 10px; border-radius: 5px; margin-bottom: 0.5rem; overflow: hidden;">
+                <div id="courseProgressBar" style="width: {{ enrollment.progress }}%; background: var(--success); height: 100%; transition: width 0.5s ease;"></div>
+            </div>
+            <div style="font-size: 0.85rem; color: var(--text-light); text-align: right; font-weight: 600;">
+                <span id="progressText">{{ enrollment.progress|round }}</span>% Complete
+            </div>
+
+            <hr style="margin: 1.5rem 0; border: none; border-top: 1px solid #f3f4f6;">
+
+            <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                {% for section in course.sections %}
+                    <div>
+                        <h4 style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-light); margin-bottom: 0.75rem;">
+                            Section {{ loop.index }}: {{ section.title }}
+                        </h4>
+                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                            {% for l in section.lessons %}
+                                <a href="{{ path('student_lesson_view', {id: l.id}) }}" 
+                                   style="display: flex; align-items: center; gap: 0.75rem; text-decoration: none; padding: 0.75rem; border-radius: 10px; transition: all 0.2s; 
+                                          {{ l.id == lesson.id ? 'background: var(--primary-light); color: var(--primary); font-weight: 600;' : 'color: var(--text);' }} 
+                                          " class="lesson-link">
+                                    <i class="fas {{ l.type == 'video' ? 'fa-play-circle' : (l.type == 'pdf' ? 'fa-file-pdf' : 'fa-align-left') }}" style="font-size: 1.1rem; opacity: 0.7;"></i>
+                                    <span style="flex: 1; font-size: 0.95rem;">{{ l.title }}</span>
+                                    {% set p = enrollment.progressRecords|filter(pr => pr.lesson.id == l.id)|first %}
+                                    {% if p and p.isCompleted %}
+                                        <i class="fas fa-check-circle" style="color: var(--success);"></i>
+                                    {% endif %}
+                                </a>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endfor %}
+                
+                {% if course.quizzes|length > 0 %}
+                    <div style="margin-top: 1rem;">
+                        <h4 style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-light); margin-bottom: 0.75rem;">
+                            Quizzes
+                        </h4>
+                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                            {% for quiz in course.quizzes %}
+                                <a href="{{ path('student_quiz_take', {id: quiz.id}) }}" class="btn btn-outline" style="width: 100%; justify-content: flex-start; gap: 0.75rem; font-size: 0.9rem;">
+                                    <i class="fas fa-question-circle"></i> {{ quiz.title }}
+                                </a>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+                
+                {% if enrollment.isCompleted %}
+                    <div style="margin-top: 2rem;">
+                        <a href="{{ path('student_course_certificate', {id: course.id}) }}" class="btn btn-success" style="width: 100%; justify-content: center;">
+                            <i class="fas fa-certificate"></i> Get Certificate
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function markAsComplete(lessonId) {
+    const btn = document.getElementById('markCompleteBtn');
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+    btn.disabled = true;
+
+    fetch(`/student/lessons/${lessonId}/complete`, {
+        method: 'POST',
+        headers: {
+            'X-Requested-With': 'XMLHttpRequest'
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            btn.className = 'btn btn-success';
+            btn.innerHTML = '<i class="fas fa-check-circle"></i> Completed';
+            
+            // Update progress bar
+            document.getElementById('courseProgressBar').style.width = data.progress + '%';
+            document.getElementById('progressText').innerText = Math.round(data.progress);
+            
+            // Add checkmark to sidebar if needed (would require more complex JS or page refresh)
+            // For now, let's keep it simple, the progress update is visible.
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        btn.innerHTML = '<i class="fas fa-check"></i> Mark as Complete';
+        btn.disabled = false;
+    });
+}
+</script>
+
+<style>
+.lesson-link:hover {
+    background: #f8fafc;
+    transform: translateX(5px);
+}
+</style>
+{% endblock %}

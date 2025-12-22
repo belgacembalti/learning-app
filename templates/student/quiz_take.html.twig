@@ -1,0 +1,85 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ quiz.title }} - LearnHub{% endblock %}
+
+{% block body %}
+<div style="max-width: 900px; margin: 2rem auto;">
+    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 3rem;">
+        <div>
+            <span class="badge badge-primary" style="margin-bottom: 0.5rem;">Course Quiz</span>
+            <h1 style="font-size: 2.5rem; margin: 0;">{{ quiz.title }}</h1>
+            <p style="color: var(--text-light); margin-top: 0.5rem;">{{ quiz.description }}</p>
+        </div>
+        <div class="card card-pro" style="padding: 1rem 1.5rem; text-align: center;">
+            <div style="font-size: 0.85rem; color: var(--text-light); text-transform: uppercase; font-weight: 700;">Passing Score</div>
+            <div style="font-size: 1.5rem; font-weight: 800; color: var(--primary);">{{ quiz.passingScore }}%</div>
+        </div>
+    </div>
+
+    <form action="{{ path('student_quiz_submit', {id: quiz.id}) }}" method="post">
+        <div style="display: flex; flex-direction: column; gap: 2rem;">
+            {% for question in quiz.questions %}
+                <div class="card card-pro" style="padding: 2.5rem;">
+                    <h3 style="margin-bottom: 1.5rem; display: flex; gap: 1rem; align-items: start;">
+                        <span style="background: var(--primary); color: white; width: 32px; height: 32px; min-width: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.9rem;">{{ loop.index }}</span>
+                        {{ question.questionText }}
+                    </h3>
+
+                    <div style="display: grid; gap: 1rem;">
+                        {% for answer in question.answers %}
+                            <label style="display: block; cursor: pointer; position: relative;">
+                                <input type="radio" name="answers[{{ question.id }}]" value="{{ answer.id }}" required style="position: absolute; opacity: 0;">
+                                <div class="answer-box" style="padding: 1.25rem 1.5rem; border: 2px solid #f3f4f6; border-radius: 12px; transition: all 0.2s; font-weight: 500;">
+                                    <div style="display: flex; align-items: center; gap: 1rem;">
+                                        <div class="radio-circle" style="width: 20px; height: 20px; border: 2px solid #d1d5db; border-radius: 50%; position: relative;"></div>
+                                        <span>{{ answer.answerText }}</span>
+                                    </div>
+                                </div>
+                            </label>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div style="margin-top: 4rem; text-align: center; background: white; padding: 2.5rem; border-radius: 20px; box-shadow: var(--shadow-lg);">
+            <h4 style="margin-bottom: 1.5rem;">Finished all questions?</h4>
+            <button type="submit" class="btn btn-primary" style="padding: 1rem 4rem; font-size: 1.1rem; border-radius: 12px;">
+                Submit Quiz for Grading
+            </button>
+            <div style="margin-top: 1.5rem;">
+                <a href="{{ path('student_course_show', {id: quiz.course.id}) }}" style="color: var(--text-light); text-decoration: none;">Cancel and return to course</a>
+            </div>
+        </div>
+    </form>
+</div>
+
+<style>
+input[type="radio"]:checked + .answer-box {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+input[type="radio"]:checked + .answer-box .radio-circle {
+    border-color: var(--primary);
+}
+
+input[type="radio"]:checked + .answer-box .radio-circle::after {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: var(--primary);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.answer-box:hover {
+    border-color: var(--primary-light);
+    transform: translateY(-2px);
+}
+</style>
+{% endblock %}

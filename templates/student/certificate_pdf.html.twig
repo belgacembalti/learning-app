@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: 'Helvetica', 'Arial', sans-serif; color: #1e293b; margin: 0; padding: 0; }
+        .certificate { border: 20px solid #4f46e9; padding: 60px; text-align: center; position: relative; }
+        .inner-border { border: 5px solid #6366f1; padding: 40px; }
+        .header { margin-bottom: 40px; }
+        .logo { font-size: 32px; font-weight: bold; color: #4f46e9; }
+        h1 { font-size: 48px; color: #1f2937; margin: 20px 0; border-bottom: 2px solid #e5e7eb; display: inline-block; padding-bottom: 10px; }
+        .present { font-size: 20px; color: #64748b; margin: 30px 0; }
+        .name { font-size: 36px; font-weight: bold; color: #0f172a; margin-bottom: 10px; }
+        .present { font-size: 20px; color: #64748b; margin: 30px 0; }
+        .course { font-size: 24px; font-weight: bold; color: #4f46e9; }
+        .description { font-size: 18px; line-height: 1.6; margin: 30px 0; }
+        .footer { margin-top: 60px; font-size: 14px; color: #94a3b8; }
+        .code { font-family: monospace; letter-spacing: 2px; }
+        .date { margin-bottom: 20px; }
+        .signatures { margin-top: 80px; display: table; width: 100%; border: none; }
+        .signature { display: table-cell; width: 50%; padding-top: 10px; border-top: 1px solid #cbd5e1; vertical-align: top; }
+    </style>
+</head>
+<body>
+    <div class="certificate">
+        <div class="inner-border">
+            <div class="header">
+                <div class="logo">LEARNHUB</div>
+                <p style="text-transform: uppercase; letter-spacing: 2px; font-size: 12px; margin-top: 10px;">Official Completion Certificate</p>
+            </div>
+
+            <div class="present">This is to certify that</div>
+            
+            <div class="name">{{ student.fullName }}</div>
+            
+            <div class="present">has successfully completed the course</div>
+            
+            <div class="course">{{ course.title }}</div>
+            
+            <div class="description">
+                Demonstrating full proficiency in the course materials and meeting all curriculum requirements set by the instructor and LearnHub platform.
+            </div>
+
+            <table class="signatures">
+                <tr>
+                    <td class="signature">
+                        <strong>LearnHub Academy</strong><br>
+                        Educational Board
+                    </td>
+                    <td class="signature">
+                        <strong>{{ course.teacher.fullName }}</strong><br>
+                        Course Instructor
+                    </td>
+                </tr>
+            </table>
+
+            <div class="footer">
+                <div class="date">Issued on {{ certificate.issuedAt|date('F j, Y') }}</div>
+                <div class="code">Verification Code: {{ certificate.certificateCode }}</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

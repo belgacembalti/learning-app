@@ -1,0 +1,70 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ course.title }} - LearnHub{% endblock %}
+
+{% block body %}
+<div class="grid grid-2" style="gap: 3rem;">
+    <div>
+        {% if course.thumbnail %}
+            <img src="/uploads/courses/{{ course.thumbnail }}" alt="{{ course.title }}" style="width: 100%; border-radius: 12px; margin-bottom: 2rem;">
+        {% else %}
+            <div style="width: 100%; height: 300px; background: linear-gradient(135deg, #06b6d4, #3b82f6); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 5rem; margin-bottom: 2rem;">📚</div>
+        {% endif %}
+        
+        <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">{{ course.title }}</h1>
+        
+        <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
+            <span class="badge badge-primary">{{ course.category.name }}</span>
+            <span class="badge badge-success">{{ course.level.name }}</span>
+        </div>
+        
+        <div class="course-meta" style="font-size: 1rem; margin-bottom: 2rem;">
+            <span>⭐ {{ course.averageRating }} rating</span>
+            <span>👥 {{ course.enrollments|length }} students</span>
+            <span>📖 {{ course.totalLessons }} lessons</span>
+        </div>
+        
+        <p style="font-size: 1.125rem; line-height: 1.8; color: var(--gray);">{{ course.description }}</p>
+        
+        {% if not isEnrolled %}
+            <form method="post" action="{{ path('student_course_enroll', {id: course.id}) }}" style="margin-top: 2rem;">
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1.125rem;">Enroll in This Course</button>
+            </form>
+        {% else %}
+            <a href="{{ path('student_course_learn', {id: course.id}) }}" class="btn btn-success" style="width: 100%; display: block; text-align: center; margin-top: 2rem; padding: 1rem; font-size: 1.125rem;">Continue Learning</a>
+        {% endif %}
+    </div>
+    
+    <div>
+        <div class="card" style="margin-bottom: 2rem;">
+            <h3 style="margin-bottom: 1rem;">About the Teacher</h3>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <div style="width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; font-weight: 700;">{{ course.teacher.firstName|slice(0,1) }}{{ course.teacher.lastName|slice(0,1) }}</div>
+                <div>
+                    <div style="font-weight: 700; font-size: 1.125rem;">{{ course.teacher.fullName }}</div>
+                    <div style="color: var(--gray);">Course Instructor</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3 style="margin-bottom: 1rem;">Course Content</h3>
+            {% for section in course.sections %}
+                <div style="margin-bottom: 1.5rem;">
+                    <div style="font-weight: 700; margin-bottom: 0.5rem;">📂 {{ section.title }}</div>
+                    <div style="padding-left: 1rem;">
+                        {% for lesson in section.lessons %}
+                            <div style="padding: 0.5rem 0; color: var(--gray);">
+                                {% if lesson.type == 'video' %}🎥
+                                {% elseif lesson.type == 'pdf' %}📄
+                                {% else %}📝{% endif %}
+                                {{ lesson.title }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

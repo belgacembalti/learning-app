@@ -1,0 +1,49 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Quiz Results - LearnHub{% endblock %}
+
+{% block body %}
+<div class="card card-pro" style="max-width: 600px; margin: 4rem auto; text-align: center; padding: 4rem;">
+    {% if attempt.isPassed %}
+        <div style="font-size: 5rem; color: var(--success); margin-bottom: 2rem;">
+            <i class="fas fa-trophy"></i>
+        </div>
+        <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">Congratulations!</h1>
+        <p style="font-size: 1.25rem; color: var(--text-light); margin-bottom: 3rem;">
+            You passed the quiz <strong>{{ attempt.quiz.title }}</strong>.
+        </p>
+    {% else %}
+        <div style="font-size: 5rem; color: var(--danger); margin-bottom: 2rem;">
+            <i class="fas fa-times-circle"></i>
+        </div>
+        <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">Not Quite There</h1>
+        <p style="font-size: 1.25rem; color: var(--text-light); margin-bottom: 3rem;">
+            Keep studying! You need {{ attempt.quiz.passingScore }}% to pass.
+        </p>
+    {% endif %}
+
+    <div style="display: flex; gap: 2rem; justify-content: center; margin-bottom: 4rem;">
+        <div>
+            <div style="font-size: 0.85rem; color: var(--text-light); text-transform: uppercase; font-weight: 700; margin-bottom: 0.5rem;">Your Score</div>
+            <div style="font-size: 3rem; font-weight: 800; color: {{ attempt.isPassed ? 'var(--success)' : 'var(--danger)' }};">{{ attempt.score }}%</div>
+        </div>
+        <div style="width: 1px; background: #e5e7eb;"></div>
+        <div>
+            <div style="font-size: 0.85rem; color: var(--text-light); text-transform: uppercase; font-weight: 700; margin-bottom: 0.5rem;">Passing Score</div>
+            <div style="font-size: 3rem; font-weight: 800; color: var(--text);">{{ attempt.quiz.passingScore }}%</div>
+        </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 1rem;">
+        {% if not attempt.isPassed and attempt.quiz.allowRetry %}
+            <a href="{{ path('student_quiz_take', {id: attempt.quiz.id}) }}" class="btn btn-primary" style="padding: 1rem; font-size: 1.1rem;">
+                <i class="fas fa-undo"></i> Try Again
+            </a>
+        {% endif %}
+        
+        <a href="{{ path('student_course_show', {id: attempt.quiz.course.id}) }}" class="btn btn-outline" style="padding: 1rem; font-size: 1.1rem;">
+             Back to Course Overview
+        </a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Learn {{ course.title }} - LearnHub{% endblock %}
+
+{% block body %}
+<div class="card card-pro" style="max-width: 800px; margin: 4rem auto; text-align: center; padding: 4rem;">
+    <div style="font-size: 5rem; color: var(--primary); margin-bottom: 2rem;">
+        <i class="fas fa-graduation-cap"></i>
+    </div>
+    
+    <h1 style="font-size: 3rem; margin-bottom: 1rem;">Ready to Start?</h1>
+    <p style="font-size: 1.25rem; color: var(--text-light); margin-bottom: 3rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+        You're enrolled in <strong>{{ course.title }}</strong>. Access all lectures, quizzes and assignments from your dashboard.
+    </p>
+
+    <div style="display: flex; gap: 1rem; justify-content: center;">
+        {% set firstLesson = null %}
+        {% for section in course.sections %}
+            {% if not firstLesson and section.lessons|length > 0 %}
+                {% set firstLesson = section.lessons|first %}
+            {% endif %}
+        {% endfor %}
+
+        {% if firstLesson %}
+            <a href="{{ path('student_lesson_view', {id: firstLesson.id}) }}" class="btn btn-primary" style="padding: 1rem 3rem; font-size: 1.25rem;">
+                Begin Your First Lesson <i class="fas fa-arrow-right" style="margin-left: 0.5rem;"></i>
+            </a>
+        {% else %}
+            <div class="alert alert-warning" style="width: 100%;">
+                This course doesn't have any lessons yet. Check back soon!
+            </div>
+        {% endif %}
+    </div>
+
+    <div style="margin-top: 4rem; padding-top: 2rem; border-top: 1px solid #f3f4f6;">
+        <a href="{{ path('student_dashboard') }}" class="link-pro">Return to Dashboard</a>
+    </div>
+</div>
+{% endblock %}
