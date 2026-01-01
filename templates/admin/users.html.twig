@@ -1,0 +1,61 @@
+{% extends 'base.html.twig' %}
+
+{% set hide_navbar = true %}
+
+{% block title %}Manage Users - Admin{% endblock %}
+
+{% block body %}
+<div style="margin-bottom: 2rem;">
+    <a href="{{ path('admin_dashboard') }}" class="btn btn-outline btn-sm"><i class="fas fa-arrow-left"></i> Back to Intelligence</a>
+</div>
+<h1 style="margin-bottom: 2rem; font-size: 2.5rem;">👥 User Management</h1>
+
+<div class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr>
+                <td>{{ user.id }}</td>
+                <td>{{ user.fullName }}</td>
+                <td>{{ user.email }}</td>
+                <td>
+                    {% if user.isTeacher %}
+                        <span class="badge badge-secondary">Teacher</span>
+                    {% elseif user.isStudent %}
+                        <span class="badge badge-primary">Student</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if user.isActive %}
+                        <span class="badge badge-success">Active</span>
+                    {% else %}
+                        <span class="badge badge-danger">Inactive</span>
+                    {% endif %}
+                    {% if user.isTeacher and not user.isApproved %}
+                        <span class="badge badge-warning">Pending</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{{ path('admin_user_activate', {id: user.id}) }}" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.875rem;">
+                        {{ user.isActive ? 'Deactivate' : 'Activate' }}
+                    </a>
+                    {% if user.isTeacher and not user.isApproved %}
+                        <a href="{{ path('admin_user_approve', {id: user.id}) }}" class="btn btn-success" style="padding: 0.5rem 1rem; font-size: 0.875rem;">Approve</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

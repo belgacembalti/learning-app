@@ -1,0 +1,63 @@
+{% extends 'base.html.twig' %}
+
+{% set hide_navbar = true %}
+
+{% block title %}Manage Courses - Admin{% endblock %}
+
+{% block body %}
+<div style="margin-bottom: 2rem;">
+    <a href="{{ path('admin_dashboard') }}" class="btn btn-outline btn-sm"><i class="fas fa-arrow-left"></i> Back to Intelligence</a>
+</div>
+<h1 style="margin-bottom: 2rem; font-size: 2.5rem;">📚 Course Management</h1>
+
+<div class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Teacher</th>
+                <th>Category</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for course in courses %}
+            <tr>
+                <td>{{ course.id }}</td>
+                <td>{{ course.title }}</td>
+                <td>{{ course.teacher.fullName }}</td>
+                <td><span class="badge badge-primary">{{ course.category.name }}</span></td>
+                <td>
+                    {% if course.isPublished %}
+                        <span class="badge badge-success">Published</span>
+                    {% else %}
+                        <span class="badge badge-warning">Draft</span>
+                    {% endif %}
+                    {% if course.isApproved %}
+                        <span class="badge badge-success">Approved</span>
+                    {% else %}
+                        <span class="badge badge-danger">Pending</span>
+                    {% endif %}
+                    {% if course.isFeatured %}
+                        <span class="badge badge-primary">⭐ Featured</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if not course.isApproved %}
+                        <a href="{{ path('admin_course_approve', {id: course.id}) }}" class="btn btn-success" style="padding: 0.5rem 1rem; font-size: 0.875rem;">Approve</a>
+                    {% endif %}
+                    <a href="{{ path('admin_course_feature', {id: course.id}) }}" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.875rem;">
+                        {{ course.isFeatured ? 'Unfeature' : 'Feature' }}
+                    </a>
+                    <form method="post" action="{{ path('admin_course_delete', {id: course.id}) }}" style="display: inline;" onsubmit="return confirm('Are you sure?')">
+                        <button type="submit" class="btn btn-danger" style="padding: 0.5rem 1rem; font-size: 0.875rem;">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
