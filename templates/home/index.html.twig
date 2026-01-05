@@ -1,0 +1,105 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}LearnHub - Master New Skills & Advance Your Career{% endblock %}
+
+{% block body %}
+{# Hero Section #}
+<div class="hero" style="background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); margin: -2rem -2rem 4rem; padding: 6rem 2rem; text-align: center; color: white; position: relative; overflow: hidden;">
+    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.1; background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 40px 40px;"></div>
+    
+    <div style="position: relative; z-index: 1; max-width: 800px; margin: 0 auto;">
+        <span class="badge" style="background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); margin-bottom: 1.5rem; color: white; padding: 0.5rem 1.5rem; font-weight: 500;">
+            <i class="fas fa-rocket"></i> Your Learning Journey Starts Here
+        </span>
+        <h1 style="font-size: 4rem; font-weight: 800; line-height: 1.1; margin-bottom: 1.5rem; color: white;">Master Any Skill <br>From Expert Teachers</h1>
+        <p style="font-size: 1.25rem; opacity: 0.9; margin-bottom: 3rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+            Join thousands of students and start your journey today. Access high-quality courses anywhere, anytime.
+        </p>
+        <div style="display: flex; gap: 1rem; justify-content: center;">
+            <a href="{{ path('student_courses_browse') }}" class="btn" style="background: white; color: var(--primary); font-weight: 700; padding: 1rem 2rem; border-radius: 12px; font-size: 1.1rem; box-shadow: 0 10px 20px rgba(0,0,0,0.1);">Explore Courses</a>
+            {% if not app.user %}
+                <a href="{{ path('app_register_student') }}" class="btn btn-outline" style="border-color: white; color: white; padding: 1rem 2rem; border-radius: 12px; font-size: 1.1rem;">Join for Free</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div style="margin-bottom: 5rem;">
+    <div style="display: flex; justify-content: space-between; align-items: end; margin-bottom: 2.5rem;">
+        <div>
+            <h2 style="font-size: 2rem; margin-bottom: 0.5rem;">Latest Courses</h2>
+            <p style="color: var(--text-light);">Start learning from our newest additions</p>
+        </div>
+        <a href="{{ path('student_courses_browse') }}" class="link-pro">View all courses <i class="fas fa-arrow-right"></i></a>
+    </div>
+
+    <div class="grid grid-3">
+        {% for course in courses %}
+            <article class="card course-card">
+                <div style="position: relative;">
+                    {% if course.thumbnail %}
+                        <img src="/uploads/courses/{{ course.thumbnail }}" alt="{{ course.title }}" style="width: 100%; height: 200px; object-fit: cover;">
+                    {% else %}
+                        <div style="width: 100%; height: 200px; background: linear-gradient(135deg, var(--primary-light), var(--secondary)); display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                    {% endif %}
+                    <span class="badge badge-primary" style="position: absolute; top: 1rem; right: 1rem; background: rgba(79, 70, 229, 0.9);">
+                        {{ course.level ? course.level.name : 'All Levels' }}
+                    </span>
+                </div>
+                
+                <div class="course-card-content">
+                    <div style="margin-bottom: 0.5rem;">
+                        <span style="font-size: 0.75rem; font-weight: 700; color: var(--primary); text-transform: uppercase;">
+                            {{ course.category ? course.category.name : 'General' }}
+                        </span>
+                    </div>
+                    <h3 class="course-title">{{ course.title }}</h3>
+                    
+                    <div class="course-meta">
+                        <div style="display: flex; align-items: center; gap: 0.25rem;">
+                            <i class="fas fa-star" style="color: var(--warning);"></i> 
+                            <span style="font-weight: 600;">{{ course.averageRating }}</span>
+                        </div>
+                        <div>
+                            <i class="fas fa-users" style="margin-right: 0.25rem;"></i> {{ course.enrollments|length }}
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-weight: 700; font-size: 1.25rem; color: var(--dark);">
+                            {% if course.price > 0 %}${{ course.price }}{% else %}<span style="color: var(--success);">Free</span>{% endif %}
+                        </span>
+                        <a href="{{ path('student_course_show', {id: course.id}) }}" class="btn btn-primary btn-sm">Join Course</a>
+                    </div>
+                </div>
+            </article>
+        {% else %}
+            <div style="grid-column: 1 / -1; text-align: center; padding: 4rem; background: white; border-radius: var(--radius-lg); border: 2px dashed #e5e7eb;">
+                <p style="color: var(--text-light);">No courses available at the moment. Check back soon!</p>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+{# Featured Categories #}
+<div style="padding: 5rem 0; background: #f8fafc; margin: 0 -2rem; padding: 5rem 2rem;">
+    <div style="text-align: center; margin-bottom: 3.5rem;">
+        <h2 style="font-size: 2.25rem; margin-bottom: 1rem;">Explore by Category</h2>
+        <p style="color: var(--text-light); max-width: 500px; margin: 0 auto;">Diverse topics from programming to design, taught by specialists.</p>
+    </div>
+    
+    <div class="grid grid-3">
+        {% for category in categories|slice(0, 6) %}
+            <a href="{{ path('student_courses_browse', {category: category.id}) }}" class="card" style="text-decoration: none; padding: 2rem; text-align: center; transition: all 0.3s; border: 1px solid transparent;">
+                <div style="width: 60px; height: 60px; background: white; color: var(--primary); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin: 0 auto 1.5rem; box-shadow: var(--shadow-sm);">
+                    <i class="fas fa-folder-open"></i>
+                </div>
+                <h3 style="color: var(--dark); font-size: 1.1rem;">{{ category.name }}</h3>
+                <p style="color: var(--text-light); font-size: 0.85rem; margin-top: 0.5rem;">{{ category.courses|length }} Courses</p>
+            </a>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

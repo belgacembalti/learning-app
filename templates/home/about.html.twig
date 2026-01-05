@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}About Us - We are LearnHub{% endblock %}
+
+{% block body %}
+<div style="max-width: 800px; margin: 4rem auto; text-align: center;">
+    <div class="card card-pro" style="padding: 4rem 3rem;">
+        <span class="badge badge-primary" style="margin-bottom: 1.5rem;">Our Mission</span>
+        <h1 style="font-size: 3rem; margin-bottom: 1.5rem; background: linear-gradient(135deg, var(--dark), var(--primary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Empowering Education Worldwide</h1>
+        <p style="color: var(--text-light); font-size: 1.25rem; line-height: 1.8; margin-bottom: 3rem;">
+            LearnHub is a professional e-learning platform designed to connect passionate teachers 
+            with eager learners worldwide. Our mission is to make quality education accessible to everyone, everywhere.
+        </p>
+        
+        <div class="grid grid-3" style="text-align: center; gap: 2rem;">
+            <div style="padding: 1.5rem; background: #f9fafb; border-radius: var(--radius-lg);">
+                <div style="font-size: 2.5rem; margin-bottom: 1rem; color: var(--primary);"><i class="fas fa-chalkboard-teacher"></i></div>
+                <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">Expert Teachers</h3>
+                <p style="color: var(--text-light); font-size: 0.95rem;">Learn from industry professionals and field experts.</p>
+            </div>
+            <div style="padding: 1.5rem; background: #f9fafb; border-radius: var(--radius-lg);">
+                <div style="font-size: 2.5rem; margin-bottom: 1rem; color: var(--secondary);"><i class="fas fa-book-open"></i></div>
+                <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">Quality Content</h3>
+                <p style="color: var(--text-light); font-size: 0.95rem;">Curated courses designed for every skill level.</p>
+            </div>
+            <div style="padding: 1.5rem; background: #f9fafb; border-radius: var(--radius-lg);">
+                <div style="font-size: 2.5rem; margin-bottom: 1rem; color: var(--accent);"><i class="fas fa-certificate"></i></div>
+                <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">Certificates</h3>
+                <p style="color: var(--text-light); font-size: 0.95rem;">Earn recognized certificates upon completion.</p>
+            </div>
+        </div>
+        
+        <div style="margin-top: 3rem; padding-top: 3rem; border-top: 1px solid #f3f4f6;">
+            <h3 style="margin-bottom: 1.5rem;">Please join us on our journey</h3>
+            <div style="display: flex; justify-content: center; gap: 1rem;">
+                <a href="{{ path('app_register_student') }}" class="btn btn-primary">Start Learning</a>
+                <a href="{{ path('app_register_teacher') }}" class="btn btn-outline">Become a Teacher</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
